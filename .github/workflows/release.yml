@@ -1,0 +1,28 @@
+name: Build and Release Firmware
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install PlatformIO
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install platformio
+
+      - name: Build ESP32-S3 firmware
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          PLATFORMIO_BUILD_FLAGS="-DFW_VERSION=\\\"${VER}\\\"" pio run -e esp32-s3-devkitc-1
+
+      - name: Upload firmware.bin to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            .pio/build/esp32-s3-devkitc-1/firmware.bin
