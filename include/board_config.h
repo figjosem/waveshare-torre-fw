@@ -3,12 +3,12 @@
 
 // Versión actual del firmware (actualizar en cada release o vía -DFW_VERSION)
 #ifndef FW_VERSION
-#define FW_VERSION "0.1.0"
+#define FW_VERSION "0.1.1"
 #endif
 
 // Wi-Fi solicitado
 constexpr const char* WIFI_SSID = "zona-wifi";
-constexpr const char* WIFI_PASS = "abc123";
+constexpr const char* WIFI_PASS = "SipgerM12CO";
 
 // Repositorio GitHub (reemplazar por tu usuario/repo)
 constexpr const char* GITHUB_OWNER = "figjosem";
