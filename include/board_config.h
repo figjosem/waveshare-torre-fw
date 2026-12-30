@@ -3,7 +3,7 @@
 
 // Versión actual del firmware (actualizar en cada release o vía -DFW_VERSION)
 #ifndef FW_VERSION
-#define FW_VERSION "0.1.2"
+#define FW_VERSION "0.1.3"
 #endif
 
 // Wi-Fi solicitado
