@@ -82,8 +82,8 @@
 //
 //*********************************************************************
 
-#define ARDUINO_LAN    
-//#define ESP8266_FAMILY  
+#define ARDUINO_LAN
+//#define ESP8266_FAMILY
 //#define ESP32_WIFI
 //#define M5STACK_WIFI
 //#define M5STACK_LAN
@@ -154,7 +154,7 @@
 
 #ifdef S7WIRED
   #ifndef ESP32_S3_ETH    
-    #include "EthernetClient.h"  
+    // Ethernet.h already declares EthernetClient for wired transports.
   #endif
 #else
   #include "WiFiClient.h"
